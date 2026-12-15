@@ -665,15 +665,16 @@ select:focus[data-flux-control] {
         display: contents;
     }
 
-    .hero-section:has(.hero-video:not([hidden])) .hero-video {
-        position: absolute;
-        z-index: 0;
-        inset: 0;
-        min-height: 100%;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-    }
+.hero-section:has(.hero-video:not([hidden])) .hero-video {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    height: 100%;
+    min-height: 100%;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
 
     .hero-section:has(.hero-video:not([hidden])) .hero-video::before {
         position: absolute;
@@ -688,9 +689,10 @@ select:focus[data-flux-control] {
         display: none;
     }
 
-    .hero-section:has(.hero-video:not([hidden])) .hero-video-player {
-        min-height: 100%;
-    }
+.hero-section:has(.hero-video:not([hidden])) .hero-video-player {
+    height: 100%;
+    min-height: 100%;
+}
 
     .hero-section:has(.hero-video:not([hidden])) .mystic-container {
         position: relative;
@@ -2003,6 +2005,11 @@ select:focus[data-flux-control] {
 
     .hero-section .mystic-container {
         padding-block-start: 2.4rem;
+    }
+
+    .hero-section:has(.hero-video:not([hidden])) {
+        height: calc(100svh - 4.5rem);
+        min-height: calc(100svh - 4.5rem);
     }
 
     .hero-deck {
