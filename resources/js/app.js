@@ -7,6 +7,36 @@ const initializePublicPage = () => {
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+    const heroVideoWrap = document.querySelector('[data-hero-video-wrap]');
+    const heroVideo = heroVideoWrap?.querySelector('[data-hero-video]');
+    const heroDeck = document.querySelector('[data-hero-deck]');
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const slowConnectionTypes = ['slow-2g', '2g', '3g'];
+    const shouldLoadHeroVideo = !connection
+        || (!connection.saveData
+            && !slowConnectionTypes.includes(connection.effectiveType)
+            && (!connection.downlink || connection.downlink >= 1.5)
+            && (!connection.rtt || connection.rtt <= 600));
+
+    if (heroVideoWrap && heroVideo && heroDeck && shouldLoadHeroVideo) {
+        heroVideo.addEventListener('canplay', () => {
+            heroVideoWrap.hidden = false;
+            heroDeck.hidden = true;
+            heroVideo.play().catch(() => {
+                heroVideoWrap.hidden = true;
+                heroDeck.hidden = false;
+            });
+        }, { once: true });
+
+        heroVideo.addEventListener('error', () => {
+            heroVideoWrap.hidden = true;
+            heroDeck.hidden = false;
+        }, { once: true });
+
+        heroVideo.src = heroVideo.dataset.src;
+        heroVideo.load();
+    }
+
     const bookingModal = document.querySelector('[data-booking-modal]');
     const bookingMessage = bookingModal?.querySelector('[data-booking-message]');
     const bookingAccept = bookingModal?.querySelector('[data-booking-accept]');
@@ -51,8 +81,6 @@ const initializePublicPage = () => {
             closeBookingModal();
         });
     }
-
-    const heroDeck = document.querySelector('[data-hero-deck]');
 
     if (heroDeck) {
         const mainImage = heroDeck.querySelector('[data-hero-card-main]');

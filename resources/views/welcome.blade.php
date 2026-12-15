@@ -103,25 +103,33 @@
                         </div>
                     </div>
 
-                    <div class="hero-deck" role="img" aria-label="Tres cartas de tarot ilustradas: Seis de Copas, La Justicia y El Sol" data-hero-deck>
-                        <div class="deck-halo" aria-hidden="true"></div>
-                        <div class="deck-card deck-card-art deck-card-side deck-card-left" aria-hidden="true">
-                            <img class="deck-card-artwork" src="{{ asset('images/tarot/six-of-cups.webp') }}" alt="" width="1024" height="1536" fetchpriority="high" decoding="async" data-hero-card-left>
+                    <div class="hero-visual">
+                        <div class="hero-video" data-hero-video-wrap hidden>
+                            <video class="hero-video-player" data-hero-video data-src="{{ asset('Diosa-Mistica-Tarot.mp4') }}" poster="{{ asset('images/tarot/justice.webp') }}" muted autoplay loop playsinline preload="none" aria-label="Diosa Mística realiza una lectura de tarot">
+                                Tu navegador no admite video HTML5.
+                            </video>
                         </div>
-                        <div class="deck-card deck-card-art deck-card-side deck-card-right" aria-hidden="true">
-                            <img class="deck-card-artwork" src="{{ asset('images/tarot/the-sun.webp') }}" alt="" width="1024" height="1536" fetchpriority="high" decoding="async" data-hero-card-right>
-                        </div>
-                        <div class="deck-card deck-card-art deck-card-main" aria-hidden="true">
-                            <img class="deck-card-artwork" src="{{ asset('images/tarot/justice.webp') }}" alt="" width="1024" height="1536" fetchpriority="high" decoding="async" data-hero-card-main>
-                            <span class="deck-card-artwork-scrim"></span>
-                            <svg class="deck-card-border-glow" viewBox="0 0 100 159" preserveAspectRatio="none" aria-hidden="true">
-                                <rect x="1" y="1" width="98" height="157" rx="8" pathLength="100" />
-                            </svg>
-                            <span class="deck-card-caption">
-                                <span class="deck-card-kicker"><span>✦</span><span data-hero-card-arcana>Arcano XI</span><span>✦</span></span>
-                                <span class="deck-card-title" data-hero-card-title>La Justicia</span>
-                                <span class="deck-card-keywords" data-hero-card-keywords>Balance · elección · verdad</span>
-                            </span>
+
+                        <div class="hero-deck" role="img" aria-label="Tres cartas de tarot ilustradas: Seis de Copas, La Justicia y El Sol" data-hero-deck>
+                            <div class="deck-halo" aria-hidden="true"></div>
+                            <div class="deck-card deck-card-art deck-card-side deck-card-left" aria-hidden="true">
+                                <img class="deck-card-artwork" src="{{ asset('images/tarot/six-of-cups.webp') }}" alt="" width="1024" height="1536" fetchpriority="high" decoding="async" data-hero-card-left>
+                            </div>
+                            <div class="deck-card deck-card-art deck-card-side deck-card-right" aria-hidden="true">
+                                <img class="deck-card-artwork" src="{{ asset('images/tarot/the-sun.webp') }}" alt="" width="1024" height="1536" fetchpriority="high" decoding="async" data-hero-card-right>
+                            </div>
+                            <div class="deck-card deck-card-art deck-card-main" aria-hidden="true">
+                                <img class="deck-card-artwork" src="{{ asset('images/tarot/justice.webp') }}" alt="" width="1024" height="1536" fetchpriority="high" decoding="async" data-hero-card-main>
+                                <span class="deck-card-artwork-scrim"></span>
+                                <svg class="deck-card-border-glow" viewBox="0 0 100 159" preserveAspectRatio="none" aria-hidden="true">
+                                    <rect x="1" y="1" width="98" height="157" rx="8" pathLength="100" />
+                                </svg>
+                                <span class="deck-card-caption">
+                                    <span class="deck-card-kicker"><span>✦</span><span data-hero-card-arcana>Arcano XI</span><span>✦</span></span>
+                                    <span class="deck-card-title" data-hero-card-title>La Justicia</span>
+                                    <span class="deck-card-keywords" data-hero-card-keywords>Balance · elección · verdad</span>
+                                </span>
+                            </div>
                         </div>
                     </div>
                 </div>
