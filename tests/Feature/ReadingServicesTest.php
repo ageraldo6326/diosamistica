@@ -8,8 +8,10 @@ it('renders each service page with its confirmed information', function (string 
         ->assertSeeText($name)
         ->assertSeeText($price)
         ->assertSeeText($detail)
-        ->assertSeeText('Reservas en línea próximamente')
-        ->assertSeeText('La reserva y el pago en línea estarán disponibles próximamente.');
+        ->assertSeeText('Estoy listo para contratar')
+        ->assertSeeText('Preguntar antes de pagar')
+        ->assertSeeText('Tu contratación, en tres momentos')
+        ->assertSee('https://wa.me/18096373939');
 })->with([
     'general reading' => ['general', 'Lectura general', 'US$87', '20 a 25 minutos para profundizar en tu situación'],
     'emergency reading' => ['emergencia', 'Lectura de emergencia', 'US$120', 'Confirmación según disponibilidad de agenda'],

@@ -7,6 +7,51 @@ const initializePublicPage = () => {
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+    const bookingModal = document.querySelector('[data-booking-modal]');
+    const bookingMessage = bookingModal?.querySelector('[data-booking-message]');
+    const bookingAccept = bookingModal?.querySelector('[data-booking-accept]');
+    const bookingCancelButtons = bookingModal?.querySelectorAll('[data-booking-cancel]');
+    let bookingUrl = null;
+
+    if (bookingModal && bookingMessage && bookingAccept && bookingCancelButtons) {
+        const closeBookingModal = () => {
+            bookingModal.close();
+            bookingUrl = null;
+        };
+
+        document.querySelectorAll('[data-booking-confirmation]').forEach((link) => {
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                bookingUrl = link.href;
+                bookingMessage.textContent = `Este WhatsApp es para coordinar el pago y reservar tu espacio para ${link.dataset.serviceName}. ¿Deseas continuar?`;
+                bookingModal.showModal();
+            });
+        });
+
+        bookingAccept.addEventListener('click', () => {
+            if (bookingUrl) {
+                window.open(bookingUrl, '_blank', 'noopener,noreferrer');
+            }
+
+            closeBookingModal();
+        });
+
+        bookingCancelButtons.forEach((button) => {
+            button.addEventListener('click', closeBookingModal);
+        });
+
+        bookingModal.addEventListener('click', (event) => {
+            if (event.target === bookingModal) {
+                closeBookingModal();
+            }
+        });
+
+        bookingModal.addEventListener('cancel', (event) => {
+            event.preventDefault();
+            closeBookingModal();
+        });
+    }
+
     const heroDeck = document.querySelector('[data-hero-deck]');
 
     if (heroDeck) {

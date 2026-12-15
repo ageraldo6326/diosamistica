@@ -34,9 +34,10 @@
                 <a href="#inicio" class="brand group" aria-label="Diosa Mística, volver al inicio">
                     <span class="brand-mark" aria-hidden="true">
                         <svg viewBox="0 0 44 44" class="size-full" fill="none">
-                            <path d="M29.8 7.7a15.4 15.4 0 1 0 6.5 22.8A13.2 13.2 0 1 1 29.8 7.7Z" stroke="currentColor" stroke-width="1.6" />
-                            <path d="m32.2 8.1.7 2.2 2.2.7-2.2.7-.7 2.2-.7-2.2-2.2-.7 2.2-.7.7-2.2Z" fill="currentColor" />
-                            <circle cx="10" cy="13" r="1" fill="currentColor" />
+                            <path d="M4.5 22s6.4-10 17.5-10 17.5 10 17.5 10-6.4 10-17.5 10S4.5 22 4.5 22Z" stroke="currentColor" stroke-width="1.6" />
+                            <circle cx="22" cy="22" r="5.2" stroke="currentColor" stroke-width="1.6" />
+                            <circle cx="22" cy="22" r="2" fill="currentColor" />
+                            <path d="M22 7.5v2.3M22 34.2v2.3M7.5 22H5.2M38.8 22h-2.3" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" />
                         </svg>
                     </span>
                     <span class="grid leading-none">
@@ -154,21 +155,12 @@
                                 @endisset
 
                                 <div class="mt-auto grid gap-3 pt-7">
-                                    <a href="{{ route('services.show', $readingService['slug']) }}" class="service-detail-link">
-                                        Descubrir esta lectura
-                                        <span aria-hidden="true">↗</span>
-                                    </a>
-                                    <button
-                                        type="button"
+                                    <a
+                                        href="{{ route('services.show', $readingService['slug']) }}"
                                         class="button {{ ($readingService['featured'] ?? false) ? 'button-gold' : 'button-secondary' }} w-full"
-                                        data-select-service
-                                        data-service-name="{{ $readingService['name'] }}"
-                                        data-service-price="{{ $price }}"
-                                        data-service-choice="{{ $readingService['slug'] }}"
-                                        aria-pressed="false"
                                     >
-                                        {{ $readingService['cta'] }}
-                                    </button>
+                                        Quiero contratar mi lectura
+                                    </a>
                                 </div>
                             </article>
                         @endforeach
@@ -371,7 +363,14 @@
                 <div class="flex flex-col gap-8 border-b border-mystic-lavender/10 pb-9 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                         <a href="#inicio" class="brand w-fit" aria-label="Diosa Mística, volver al inicio">
-                            <span class="brand-mark" aria-hidden="true">☾</span>
+                            <span class="brand-mark" aria-hidden="true">
+                                <svg viewBox="0 0 44 44" class="size-full" fill="none">
+                                    <path d="M4.5 22s6.4-10 17.5-10 17.5 10 17.5 10-6.4 10-17.5 10S4.5 22 4.5 22Z" stroke="currentColor" stroke-width="1.6" />
+                                    <circle cx="22" cy="22" r="5.2" stroke="currentColor" stroke-width="1.6" />
+                                    <circle cx="22" cy="22" r="2" fill="currentColor" />
+                                    <path d="M22 7.5v2.3M22 34.2v2.3M7.5 22H5.2M38.8 22h-2.3" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" />
+                                </svg>
+                            </span>
                             <span class="font-mystic text-xl font-semibold tracking-[0.18em]">DIOSA MÍSTICA</span>
                         </a>
                         <p class="mt-5 max-w-md text-sm leading-6 text-mystic-ivory/55">Un espacio de introspección para explorar lo que estás viviendo a través de símbolos y arquetipos. No sustituye orientación médica, psicológica, legal o financiera.</p>
