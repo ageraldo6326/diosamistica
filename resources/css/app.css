@@ -665,6 +665,11 @@ select:focus[data-flux-control] {
         display: contents;
     }
 
+    .hero-section:has(.hero-video:not([hidden])) .hero-deck {
+        position: relative;
+        z-index: 3;
+    }
+
 .hero-section:has(.hero-video:not([hidden])) .hero-video {
     position: absolute;
     z-index: 0;
@@ -2005,11 +2010,6 @@ select:focus[data-flux-control] {
 
     .hero-section .mystic-container {
         padding-block-start: 2.4rem;
-    }
-
-    .hero-section:has(.hero-video:not([hidden])) {
-        height: calc(100svh - 4.5rem);
-        min-height: calc(100svh - 4.5rem);
     }
 
     .hero-deck {

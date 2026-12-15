@@ -21,10 +21,8 @@ const initializePublicPage = () => {
     if (heroVideoWrap && heroVideo && heroDeck && shouldLoadHeroVideo) {
         heroVideo.addEventListener('canplay', () => {
             heroVideoWrap.hidden = false;
-            heroDeck.hidden = true;
             heroVideo.play().catch(() => {
                 heroVideoWrap.hidden = true;
-                heroDeck.hidden = false;
             });
         }, { once: true });
 
