@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ReadingServiceController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
@@ -15,6 +16,8 @@ Route::get('servicios/{service}', [ReadingServiceController::class, 'show'])
     ->name('services.show');
 
 Route::view('horoscopo', 'horoscope')->name('horoscope');
+
+Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
